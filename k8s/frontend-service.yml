@@ -1,0 +1,14 @@
+#if you want to access the frontend through a stable Kubernetes address. A Service is not required to create or run the frontend Pod, but it provides a stable endpoint that routes traffic to the frontend Pods.
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+  namespace: chat-app
+spec:
+  type: ClusterIP
+  selector:
+    app: frontend
+  ports:
+    - port: 80
+      targetPort: 80

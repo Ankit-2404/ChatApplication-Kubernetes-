@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+  namespace: chat-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend               #tells the Deployment which Pods it manages.
+  template:
+    metadata:
+      name: backend-pod          # is the template’s Pod metadata name, but it is normally unnecessary and may not appear as the actual Pod name. It is safest to remove
+      namespace: chat-app
+      labels:
+        app: backend             # label for the pods
+    spec:
+      containers:                #defines the container inside each Pod.
+      - name: chatapp-backend
+        image: ankit2404/chatapp-backend:latest  #jo humne docker hub pe puch ki thi
+
+        ports:
+        - containerPort: 5001        # it will be writeen inside the backend's docker file under the expose port
+        env:                         #environtment variables form docker file
+        - name: NODE_ENV
+          value: production
+        - name: PORT
+          value: "5001"
+        - name: MONGODB_URI
+          valueFrom:
+            secretKeyRef:
+              name: mongodb-credentials
+              key: MONGODB_URI
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi

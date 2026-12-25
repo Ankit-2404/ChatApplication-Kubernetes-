@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb-deployment
+  namespace: chat-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb               #tells the Deployment which Pods it manages.
+  template:
+    metadata:
+      name: mongodb-pod          # is the template’s Pod metadata name, but it is normally unnecessary and may not appear as the actual Pod name. It is safest to remove
+      namespace: chat-app
+      labels:
+        app: mongodb             # label for the pods
+    spec:
+      containers:                #defines the container inside each Pod.
+      - name: chatapp-mongodb
+        image: mongo:latest
+        ports:
+        - containerPort: 27017        # search online
+        env:                         #environtment variables form docker file
+        - name: MONGO_INITDB_ROOT_USERNAME
+          value: mongoadmin
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          value: secret
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+      volumes:
+      - name: mongo-data
+        persistentVolumeClaim:
+          claimName: mongodb-pvc
