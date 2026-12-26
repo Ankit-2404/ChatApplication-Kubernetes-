@@ -76,6 +76,13 @@ NODE_ENV=production
 > - For local development without Docker, change `MONGODB_URI` to `mongodb://localhost:27017/chatApp`
 > - You can use command ```echo "Text what you want" | base64
 
+For Kubernetes, create the JWT secret in the `chat-app` namespace before deploying
+the backend. Use a strong, unique value and do not commit it:
+
+```powershell
+kubectl create secret generic chat-app-secrets --namespace chat-app --from-literal=JWT_SECRET="<strong-random-secret>"
+```
+
 ### Clone the Repository
 
 ```bash
